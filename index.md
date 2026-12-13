@@ -12,6 +12,8 @@ did not measure.
 
 There is no account and no advertising, and it works with no internet at all.
 
+**Checkout calculator and printable chart:** [English](checkout/) · [Deutsch](de/checkout-tabelle/) · [Čeština](cs/zaviraci-tabulka/)
+
 ---
 
 ## Support

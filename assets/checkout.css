@@ -1,0 +1,146 @@
+/* Checkout page. Palette = the app's (oche/src/theme/index.ts): dark first, one green accent
+   that only means "checkout", red never decorative. */
+:root {
+  --bg: #0B0E10; --surface: #14181B; --raised: #1C2226; --sunken: #070909;
+  --border: #262E33; --border-strong: #38434A;
+  --text: #F4F1EA; --muted: #8D979E; --faint: #5C666D;
+  --accent: #3FCF87; --accent-text: #06120C; --accent-surface: #10241A;
+  --seg-a: #1C2226; --seg-b: #121619;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #EFF1F0; --surface: #F7F9F8; --raised: #FFFFFF; --sunken: #E3E7E5;
+    --border: #D8DDDB; --border-strong: #B7C0BD;
+    --text: #101412; --muted: #626D69; --faint: #8F9995;
+    --accent: #0B7A4A; --accent-text: #FFFFFF; --accent-surface: #E6F3EC;
+    --seg-a: #FFFFFF; --seg-b: #E3E7E5;
+  }
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+main, .top, .foot { max-width: 1080px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+
+.top { display: flex; align-items: center; justify-content: space-between; min-height: 60px; }
+.mark { font-weight: 700; font-size: 19px; letter-spacing: -0.01em; text-decoration: none; padding: 10px 0; }
+.langs { display: flex; gap: 4px; }
+.langs a {
+  min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+  color: var(--muted); text-decoration: none; font-size: 15px; border-radius: 8px;
+}
+.langs a[aria-current] { color: var(--text); font-weight: 700; text-decoration: underline; text-underline-offset: 5px; }
+
+h1 { font-size: clamp(28px, 5vw, 44px); line-height: 1.1; letter-spacing: -0.02em; margin: 12px 0 8px; }
+h2 { font-size: 24px; line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 12px; }
+.lead { color: var(--muted); margin: 0 0 20px; max-width: 46ch; }
+
+/* ---- the tool ---- */
+.tool { display: grid; gap: 20px 40px; padding-bottom: 48px; border-bottom: 1px solid var(--border); }
+@media (min-width: 860px) {
+  .tool { grid-template-columns: minmax(0, 1fr) minmax(0, 420px); grid-template-areas: "intro intro" "panel board" "alts board"; align-items: start; }
+  .intro { grid-area: intro; } .panel { grid-area: panel; } .board-wrap { grid-area: board; } .alts { grid-area: alts; }
+}
+.panel { display: grid; gap: 24px; align-content: start; }
+.inputs { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; }
+.score { display: grid; gap: 6px; }
+.score span, .darts legend, .kicker { font-size: 14px; color: var(--muted); font-weight: 600; }
+.score input {
+  width: 4.2ch; font: 700 64px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums; letter-spacing: -0.02em;
+  color: var(--text); background: var(--sunken); border: 1px solid var(--border-strong);
+  border-radius: 12px; padding: 10px 14px; caret-color: var(--accent);
+}
+.darts { border: 0; padding: 0; margin: 0; }
+.darts legend { padding: 0; margin-bottom: 6px; }
+.darts { display: flex; }
+.darts label { position: relative; }
+.darts input { position: absolute; opacity: 0; inset: 0; margin: 0; }
+.darts span {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 56px; min-height: 48px;
+  background: var(--raised); border: 1px solid var(--border-strong); font-size: 20px;
+  font-variant-numeric: tabular-nums; cursor: pointer;
+}
+.darts label:first-of-type span { border-radius: 10px 0 0 10px; }
+.darts label:last-of-type span { border-radius: 0 10px 10px 0; }
+.darts label + label span { margin-left: -1px; }
+.darts input:checked + span { background: var(--accent); color: var(--accent-text); border-color: var(--accent); font-weight: 800; }
+.darts input:focus-visible + span { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.answer { min-height: 150px; }
+.kicker { margin: 0 0 8px; }
+.route { list-style: none; margin: 0; padding: 0; display: flex; gap: 10px; }
+.route li {
+  flex: 1 1 0; max-width: 140px; background: var(--accent-surface); border: 1px solid var(--accent);
+  border-radius: 12px; padding: 10px 12px; display: grid; gap: 2px;
+}
+.route .which { font-size: 13px; color: var(--muted); }
+.route .aim { font-size: clamp(28px, 7vw, 38px); font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.status { margin: 0; font-size: 20px; line-height: 1.4; max-width: 34ch; }
+.status:empty { display: none; }
+.alts { margin: 0; }
+.alts ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.alts li { font-size: 19px; font-variant-numeric: tabular-nums; word-spacing: 0.3em; }
+
+.board-wrap { margin: 0; justify-self: center; width: 100%; max-width: 360px; }
+@media (min-width: 860px) { .board-wrap { max-width: 420px; } }
+.board { display: block; width: 100%; height: auto; }
+.board .seg { stroke: var(--border-strong); stroke-width: 0.8; }
+.board .seg.a { fill: var(--seg-a); }
+.board .seg.b { fill: var(--seg-b); }
+.board .seg.wedge { fill: var(--accent-surface); }
+.board .seg.lit { fill: var(--accent); }
+.board .num.wedge { fill: var(--accent); font-weight: 800; }
+.board .num { fill: var(--muted); font-size: 17px; font-weight: 600; text-anchor: middle; dominant-baseline: central; font-family: inherit; }
+.board .badge rect { fill: var(--text); stroke: var(--bg); stroke-width: 3; }
+.board .badge text { fill: var(--bg); font-size: 18px; font-weight: 800; text-anchor: middle; dominant-baseline: central; font-family: inherit; }
+
+/* ---- the chart ---- */
+.chart { padding: 40px 0 48px; border-bottom: 1px solid var(--border); }
+.note { color: var(--muted); font-size: 15px; margin: 0 0 8px; }
+.print-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 16px 0 24px; }
+.print-row .note { margin: 0; }
+button, .button {
+  min-height: 48px; padding: 0 20px; border-radius: 10px; font: 600 17px/1 inherit; font-family: inherit;
+  display: inline-flex; align-items: center; cursor: pointer; text-decoration: none;
+}
+#print { background: var(--raised); color: var(--text); border: 1px solid var(--border-strong); }
+.rows { list-style: none; margin: 0; padding: 0; columns: 4 9rem; column-gap: 20px; font-variant-numeric: tabular-nums; }
+@media (min-width: 860px) { .rows { columns: 4 12.5rem; column-gap: 32px; } }
+.rows li { display: flex; gap: 10px; padding: 3px 0; border-bottom: 1px solid var(--border); break-inside: avoid; font-size: 15px; }
+@media (min-width: 860px) { .rows li { gap: 14px; font-size: 16px; } }
+.rows b { width: 2.6em; text-align: right; flex: none; }
+.rows span { word-spacing: 0.25em; }
+.rows .bogey { color: var(--faint); }
+.print-foot { display: none; }
+
+/* ---- notes, app, footer ---- */
+.notes { padding: 40px 0; border-bottom: 1px solid var(--border); }
+.notes p { max-width: 68ch; margin: 0 0 14px; color: var(--muted); }
+.notes strong { color: var(--text); }
+.app { margin: 40px 0; padding: 28px; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; max-width: 720px; }
+.app p { color: var(--muted); margin: 0 0 20px; }
+.button { background: var(--accent); color: var(--accent-text); border: 0; }
+.foot { display: flex; gap: 8px; padding-top: 8px; padding-bottom: 40px; }
+.foot a { color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; padding: 0 8px 0 0; }
+
+/* ---- print: the chart alone, one A4 page ---- */
+@media print {
+  @page { size: A4; margin: 11mm 12mm; }
+  :root { --text: #000; --muted: #333; --faint: #777; --border: #bbb; }
+  body { background: #fff; color: #000; font-size: 10pt; padding: 0; }
+  .top, .tool, .notes, .app, .foot, .print-row, .chart .note { display: none !important; }
+  main { max-width: none; padding: 0; }
+  .chart { padding: 0; border: 0; }
+  .chart h2 { font-size: 15pt; margin: 0 0 1mm; }
+  .chart .note:first-of-type { display: block !important; font-size: 8pt; margin: 0 0 3mm; }
+  .rows { columns: 4; column-gap: 6mm; }
+  .rows li { font-size: 8.4pt; padding: 0.35mm 0; gap: 3mm; border-color: #ccc; }
+  .print-foot { display: block; font-size: 7pt; color: #555; margin: 3mm 0 0; }
+}
